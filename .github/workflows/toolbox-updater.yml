@@ -86,7 +86,12 @@ jobs:
           # to a step output failed with "Invalid format" while the comparison
           # against a single SHA could never match -- reporting a repository as
           # outdated forever, including when it was current.
-          shas=$(grep -h '^source:' .github/workflows/*.md 2>/dev/null \
+          # gh-aw 1.x keeps the ref in `source:` (`...@v1`) and writes the commit to a
+          # `source-sha:` line of its own. Reading only `source:` there yields "v1",
+          # which never equals a SHA: every run reported toolbox drift.
+          shas=$(grep -h '^source-sha:' .github/workflows/*.md 2>/dev/null \
+                 | grep -oE '[0-9a-f]{40}' | sort -u || true)
+          [ -n "$shas" ] || shas=$(grep -h '^source:' .github/workflows/*.md 2>/dev/null \
                  | sed 's/.*@//' | sort -u || true)
           if [ -z "$shas" ]; then
             echo "No agentic workflows installed; nothing to update."

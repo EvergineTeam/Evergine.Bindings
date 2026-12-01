@@ -156,7 +156,10 @@ def toolbox_state(repo, releases, current_agents):
     import re
 
     text = base64.b64decode(installed["content"]).decode("utf-8", "replace")
-    match = re.search(r"^source:\s*\S+@([0-9a-f]{7,40})\s*$", text, re.MULTILINE)
+    # gh-aw 1.x keeps the ref it was asked for in `source:` and records the commit
+    # in a `source-sha:` line of its own; before that the commit was in `source:`.
+    match = re.search(
+        r'^source(?:-sha:\s*"?|:\s*\S+@)([0-9a-f]{7,40})"?\s*$', text, re.MULTILINE)
     sha = match.group(1) if match else None
 
     version, behind = None, None
@@ -169,7 +172,7 @@ def toolbox_state(repo, releases, current_agents):
     # The `source:` line is rewritten on install, so it always differs. Strip it
     # before comparing; everything else is the workflow the agent actually runs.
     def body(s):
-        return "\n".join(l for l in s.splitlines() if not l.startswith("source:")).strip()
+        return "\n".join(l for l in s.splitlines() if not l.startswith(("source:", "source-sha:"))).strip()
 
     agents_differ = None
     if current_agents:
