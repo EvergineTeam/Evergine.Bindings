@@ -23,6 +23,7 @@ network:
   allowed:
     - defaults
     - github
+    - dotnet
 env:
   # The dotnet CLI phones home to dc.services.visualstudio.com, which the firewall
   # blocks and then reports as a failed request the agent has to reason about.
