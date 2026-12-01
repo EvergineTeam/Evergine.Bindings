@@ -4,6 +4,12 @@ All notable changes to the bindings toolbox. Versions follow [Semantic Versionin
 
 Consumers pin the moving major tag (`@v1`). Immutable patch tags (`@v1.0.0`) exist for pinning down a specific release.
 
+## [1.34.0] - 2026-12-01
+
+### Fixed
+
+- **The binding updater can restore NuGet packages.** Its firewall allowed `defaults` and `github` only, so `dotnet restore` got a 403 from `api.nuget.org` in every repository whose generator has a package reference. The agent fetched the new sources, could not build the generator, and reported `missing_tool`; the run still ended green. MuJoCo.NET had failed that way every month since September, Thorvg.NET since October, Tracy.NET and Embree.NET on 1 December, and MuJoCo.NET stayed on 3.11.0 while upstream reached 4.1.0. The allow-list now includes the `dotnet` ecosystem.
+
 ## [1.33.0] - 2026-11-04
 
 ### Added
