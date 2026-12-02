@@ -10,11 +10,12 @@ const WATCHED = ["CI", "CD", "Sync standards"];
 const light = (c: string | null | undefined) =>
   !c ? "" : c === "success" ? "ok" : c === "failure" ? "bad" : "warn";
 ---
+<input class="rail-filter" type="search" placeholder="Filter by name" aria-label="Filter bindings by name" autocomplete="off" autofocus />
 <div class="rail">
   {data.repos.map((r: any) => {
     const age = daysSince(r.package?.published);
     return (
-      <a class:list={["card", { current: current === r.repo }]} href={`${base}/b/${slug(r.repo)}/`}>
+      <a class:list={["card", { current: current === r.repo }]} href={`${base}/b/${slug(r.repo)}/`} data-name={r.repo.toLowerCase()}>
         <div class="name">{r.repo}</div>
         <div class="lights">
           {WATCHED.map((w) => (
@@ -39,3 +40,14 @@ const light = (c: string | null | undefined) =>
     );
   })}
 </div>
+<script is:inline>
+  (function () {
+    const input = document.querySelector(".rail-filter");
+    input.addEventListener("input", () => {
+      const q = input.value.trim().toLowerCase();
+      for (const card of document.querySelectorAll(".rail .card")) {
+        card.hidden = !card.dataset.name.startsWith(q);
+      }
+    });
+  })();
+</script>
