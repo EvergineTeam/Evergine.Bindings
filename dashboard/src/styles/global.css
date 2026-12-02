@@ -54,6 +54,13 @@ h2 {
 }
 
 /* Rail: one card per binding. Plain links, so no client-side JavaScript. */
+.rail-filter {
+  display: block; width: 220px; max-width: 100%; margin: 0 0 10px; padding: 6px 10px;
+  font: inherit; font-size: 12.5px; color: var(--ink); background: var(--panel);
+  border: 1px solid var(--line); border-radius: 8px;
+}
+.rail-filter::placeholder { color: var(--dim); }
+.rail-filter:focus { outline: none; border-color: var(--updater); }
 .rail { display: flex; gap: 10px; overflow-x: auto; padding: 4px 2px 12px; scroll-snap-type: x mandatory; }
 .rail::-webkit-scrollbar { height: 8px; }
 .rail::-webkit-scrollbar-thumb { background: var(--line); border-radius: 4px; }
@@ -138,7 +145,7 @@ footer { margin-top: 34px; color: var(--dim); font-size: 11.5px; line-height: 1.
 .chip.warn { background: color-mix(in srgb, var(--warn) var(--tint), transparent); color: var(--warn); border-color: color-mix(in srgb, var(--warn) 35%, transparent); }
 .chip.bad  { background: color-mix(in srgb, var(--bad) var(--tint), transparent);  color: var(--bad);  border-color: color-mix(in srgb, var(--bad) 35%, transparent); }
 .chip.idle { background: color-mix(in srgb, var(--idle) var(--tint), transparent); color: var(--dim); }
-/* Theme toggle: the one piece of client-side JavaScript on the site. Pushed to
+/* Theme toggle. Pushed to
    the end of the header row, and self-aligned because the row is baseline-aligned
    for the title and its timestamp. */
 .theme {
