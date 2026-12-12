@@ -38,6 +38,11 @@ on:
         required: false
         type: string
         default: 'ubuntu-latest'
+      auto-merge:
+        description: 'Squash-merge the pull request once every check on it has passed'
+        required: false
+        type: boolean
+        default: true
     secrets:
       APP_PRIVATE_KEY:
         description: >-
@@ -255,6 +260,7 @@ jobs:
           gh aw compile --strict
 
       - name: Open a pull request
+        id: pr
         if: steps.check.outputs.outdated == 'true'
         uses: peter-evans/create-pull-request@v7
         with:
@@ -298,3 +304,34 @@ jobs:
 
             Review the diff as you would any workflow change: the compiled
             `.lock.yml` files are generated, but the `.md` frontmatter is not.
+
+      # GitHub's own auto-merge cannot do this: no binding repository protects main or
+      # requires a check, so `gh pr merge --auto` would merge before CI had even started.
+      # Wait for the checks the pull request actually gets, and merge only if all pass.
+      # A pull request with no checks, or a failing one, stays open for a person.
+      - name: Merge once the checks pass
+        if: inputs.auto-merge && steps.pr.outputs.pull-request-number != ''
+        timeout-minutes: 45
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          PR: ${{ steps.pr.outputs.pull-request-number }}
+          SHA: ${{ steps.pr.outputs.pull-request-head-sha }}
+        run: |
+          set -euo pipefail
+          checks=0
+          for _ in $(seq 30); do
+            checks=$(gh pr view "$PR" --json statusCheckRollup --jq '.statusCheckRollup | length')
+            [ "$checks" -gt 0 ] && break
+            sleep 10
+          done
+          if [ "$checks" -eq 0 ]; then
+            echo "::warning::no checks ran on #$PR; leaving it open for review"
+            exit 0
+          fi
+          if gh pr checks "$PR" --watch --fail-fast --interval 30; then
+            gh pr merge "$PR" --squash --match-head-commit "$SHA"
+          else
+            gh pr comment "$PR" --body "Not merged automatically: a check failed on this pull request."
+            echo "::error::a check failed on #$PR; left open for review"
+            exit 1
+          fi
