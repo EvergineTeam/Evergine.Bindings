@@ -4,7 +4,11 @@ All notable changes to the bindings toolbox. Versions follow [Semantic Versionin
 
 Consumers pin the moving major tag (`@v1`). Immutable patch tags (`@v1.0.0`) exist for pinning down a specific release.
 
-## [1.34.1] - 2026-12-12
+## [1.35.0] - 2026-12-12
+
+### Added
+
+- **The Toolbox Updater merges its own pull request once every check on it passes.** The 7 December run opened nine of them, all green, and they sat unmerged for five days while the dashboard counted nine repositories a release behind. GitHub's auto-merge cannot gate on CI here: no binding repository protects `main` or requires a check, so it would merge before CI had started. The job now waits for the checks the pull request actually gets and squash-merges with the App token, pinned to the commit it opened. A failing check leaves the pull request open with a comment and the run red; a pull request that got no checks at all stays open for review. Opt out with `auto-merge: false`.
 
 ### Fixed
 
