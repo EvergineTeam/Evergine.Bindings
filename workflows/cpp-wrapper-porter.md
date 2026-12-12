@@ -25,11 +25,11 @@ strict: true
 # The tests catch a lot of that, and they are the reason auto-merge is off here. But eleven
 # suites over roughly 1,280 functions is partial coverage, so a semantically wrong repair in
 # an untested corner survives every gate. That is the case worth paying for.
-# The `opus` alias, not a model ID: the harness resolves it to the newest Opus in the live
-# Copilot catalog. A pinned ID breaks when it is retired -- claude-opus-4.8 left the catalog
-# in November and every run since has died with an HTTP 400 before its first turn -- and
+# A model ID, not the `opus` alias: AWF marks claude-opus-5 as "not automatically
+# selectable", so the alias resolves to nothing and the harness refuses to start. The cost is
+# that the ID breaks when it is retired, as claude-opus-4.8 did in November -- and
 # `gh aw compile --strict` validates neither, so the failure only ever shows at run time.
-model: opus
+model: claude-opus-5
 max-turns: 80
 timeout-minutes: 60
 max-ai-credits: 900

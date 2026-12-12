@@ -4,6 +4,12 @@ All notable changes to the bindings toolbox. Versions follow [Semantic Versionin
 
 Consumers pin the moving major tag (`@v1`). Immutable patch tags (`@v1.0.0`) exist for pinning down a specific release.
 
+## [1.35.1] - 2026-12-12
+
+### Fixed
+
+- **`cpp-wrapper-porter` names `claude-opus-5` again.** The `opus` alias from 1.35.0 never resolved: the live catalog lists `claude-opus-5`, but AWF marks it "not automatically selectable", so the harness refused to start Copilot with an unresolved alias. The first runs after the release, in JoltPhysicsC and CesiumC, both died that way within two minutes. An explicit ID is selectable; it will need changing when that model is retired.
+
 ## [1.35.0] - 2026-12-12
 
 ### Added
