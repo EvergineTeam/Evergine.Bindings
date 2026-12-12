@@ -10,6 +10,8 @@ Consumers pin the moving major tag (`@v1`). Immutable patch tags (`@v1.0.0`) exi
 
 - **`cpp-wrapper-porter` asks for `opus`, not a model ID that can be retired.** `claude-opus-4.8` was in the Copilot catalog on 2 November and gone on 2 December, when both wrappers ran: JoltPhysicsC and CesiumC failed with "400 Model 'claude-opus-4.8' is retired or unavailable" four times each, before the first turn, and filed JoltPhysicsC#26 and CesiumC#32. Neither wrapper has been ported since November, while cesium-native reached v0.67.0 and JoltPhysics v5.7.0. gh-aw resolves the `opus` alias against the live catalog at run time and picks the newest Opus there, `claude-opus-5` today. The AWF version that refused `claude-opus-5` in August (1.21.1) has since been replaced; the runner on 2 December listed it. `gh aw compile --strict` still validates neither a model ID nor an alias, so this kind of failure only shows up at run time.
 
+- **`cpp-wrapper-porter` opens its pull requests as the App, so the workflows that finish them actually run.** It used `GITHUB_TOKEN`, and a pull request opened with that token triggers no workflows. That left nothing to complete the bump: `wrapper-submodule-bump` never moved the submodule the agent had left for it, and the build never ran. CesiumC#26, #28 and #29 each sat with a version label and no checks, claiming a cesium-native release that the submodule never reached. `wrapper-submodule-bump` already required the App for its own push for the same reason. The porter now mints the same `APP_CLIENT_ID`/`APP_PRIVATE_KEY` token for its safe outputs, as `ci-doctor` does.
+
 ## [1.34.0] - 2026-12-01
 
 ### Fixed

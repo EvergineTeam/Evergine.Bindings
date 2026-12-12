@@ -44,6 +44,11 @@ tools:
   bash: [":*"]
   edit:
 safe-outputs:
+  # A pull request opened with GITHUB_TOKEN triggers no workflows, and this one depends on two:
+  # wrapper-submodule-bump moves the submodule the agent cannot, and the build verifies it.
+  github-app:
+    client-id: ${{ vars.APP_CLIENT_ID }}
+    private-key: ${{ secrets.APP_PRIVATE_KEY }}
   create-pull-request:
     title-prefix: "feat(wrapper): "
     labels: [agent:wrapper-port]
