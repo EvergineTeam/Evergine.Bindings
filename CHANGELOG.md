@@ -4,6 +4,12 @@ All notable changes to the bindings toolbox. Versions follow [Semantic Versionin
 
 Consumers pin the moving major tag (`@v1`). Immutable patch tags (`@v1.0.0`) exist for pinning down a specific release.
 
+## [1.34.1] - 2026-12-12
+
+### Fixed
+
+- **`cpp-wrapper-porter` asks for `opus`, not a model ID that can be retired.** `claude-opus-4.8` was in the Copilot catalog on 2 November and gone on 2 December, when both wrappers ran: JoltPhysicsC and CesiumC failed with "400 Model 'claude-opus-4.8' is retired or unavailable" four times each, before the first turn, and filed JoltPhysicsC#26 and CesiumC#32. Neither wrapper has been ported since November, while cesium-native reached v0.67.0 and JoltPhysics v5.7.0. gh-aw resolves the `opus` alias against the live catalog at run time and picks the newest Opus there, `claude-opus-5` today. The AWF version that refused `claude-opus-5` in August (1.21.1) has since been replaced; the runner on 2 December listed it. `gh aw compile --strict` still validates neither a model ID nor an alias, so this kind of failure only shows up at run time.
+
 ## [1.34.0] - 2026-12-01
 
 ### Fixed

@@ -25,12 +25,11 @@ strict: true
 # The tests catch a lot of that, and they are the reason auto-merge is off here. But eleven
 # suites over roughly 1,280 functions is partial coverage, so a semantically wrong repair in
 # an untested corner survives every gate. That is the case worth paying for.
-# claude-opus-4.8, not opus-5: the AWF runtime rejects the latter outright --
-# "model 'claude-opus-5' is unsupported or unrecognized by this AWF version" -- while
-# accepting claude-sonnet-5, which is what the other two agents use. Worth knowing that
-# `gh aw compile --strict` passed it and the failure came at run time, so the model name is
-# not validated when the lock file is built.
-model: claude-opus-4.8
+# The `opus` alias, not a model ID: the harness resolves it to the newest Opus in the live
+# Copilot catalog. A pinned ID breaks when it is retired -- claude-opus-4.8 left the catalog
+# in November and every run since has died with an HTTP 400 before its first turn -- and
+# `gh aw compile --strict` validates neither, so the failure only ever shows at run time.
+model: opus
 max-turns: 80
 timeout-minutes: 60
 max-ai-credits: 900
