@@ -4,6 +4,12 @@ All notable changes to the bindings toolbox. Versions follow [Semantic Versionin
 
 Consumers pin the moving major tag (`@v1`). Immutable patch tags (`@v1.0.0`) exist for pinning down a specific release.
 
+## [1.35.2] - 2026-12-13
+
+### Fixed
+
+- **`wrapper-submodule-bump` points the submodule at a commit when the release tag is annotated.** It read `.object.sha` from the tag ref, which for an annotated tag is the tag object. CesiumC#35 landed with `cesium-native` pinned to `49ca4a1f`, the `v0.67.0` tag object, instead of `5b6c33be`, the commit it names. Git peels it on checkout, so every platform built the right sources and nothing failed, but the pointer names no commit and `git submodule status` reports the submodule as modified on every clone. JoltPhysics tags are lightweight, which is why it had never shown. The commit is now resolved through `commits/refs/tags/<tag>`.
+
 ## [1.35.1] - 2026-12-12
 
 ### Fixed

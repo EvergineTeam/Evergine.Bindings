@@ -104,7 +104,9 @@ jobs:
           echo "manifest records $REPO $TAG"
 
           SUB='${{ inputs.submodule-path }}'
-          WANT=$(gh api "repos/$REPO/git/ref/tags/$TAG" --jq '.object.sha')
+          # The commit, not the ref's own object: for an annotated tag that is the tag object,
+          # and a gitlink has to name a commit.
+          WANT=$(gh api "repos/$REPO/commits/refs/tags/$TAG" --jq '.sha')
           HAVE=$(git ls-tree HEAD "$SUB" | awk '{print $3}')
           echo "recorded pointer $HAVE, tag resolves to $WANT"
 
