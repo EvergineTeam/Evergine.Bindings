@@ -35,7 +35,7 @@
         },
         "target-framework": {
           "type": "string",
-          "description": "Target framework moniker, e.g. net10.0."
+          "description": "Target framework moniker, e.g. net11.0."
         },
         "runtime-identifier": {
           "type": "string",

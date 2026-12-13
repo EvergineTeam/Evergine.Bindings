@@ -40,7 +40,7 @@ on:
       dotnet-version:
         required: false
         type: string
-        default: '10.x'
+        default: '11.x'
       runner-os:
         required: false
         type: string
