@@ -4,6 +4,12 @@ All notable changes to the bindings toolbox. Versions follow [Semantic Versionin
 
 Consumers pin the moving major tag (`@v1`). Immutable patch tags (`@v1.0.0`) exist for pinning down a specific release.
 
+## [1.35.3] - 2026-12-13
+
+### Fixed
+
+- **`binding-common-ci` restores workloads for the binding project only when `restore-workloads` asks for it.** The step ran on every CI build, ignoring the input the generator and packaging steps already honour. On a Windows runner `dotnet workload restore` updates every preinstalled workload (Android, iOS, Mac Catalyst, MAUI) to the current set, so on 13 December a 500 from the workload feed on one Mac Catalyst pack failed WebGPU.NET's CI eight times in three hours, for a project that uses no workload. A binding that needs one declares `restore-workloads: true`, as KTX.NET and Vuforia.NET do; JoltPhysics.NET and Cesium.NET multi-target `net10.0-ios` and now declare it too.
+
 ## [1.35.2] - 2026-12-13
 
 ### Fixed

@@ -128,7 +128,7 @@ jobs:
           restore-workloads: ${{ inputs.restore-workloads }}
       
       - name: Restore .NET workloads for binding project
-        if: inputs.nuget-artifacts == false
+        if: inputs.nuget-artifacts == false && inputs.restore-workloads
         shell: pwsh
         run: |
           dotnet workload restore "${{ inputs.binding-project }}"
