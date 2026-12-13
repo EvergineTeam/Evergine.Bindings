@@ -97,7 +97,7 @@ on:
         description: 'Version of .NET SDK to use (e.g., 8.x)'
         required: false
         type: string
-        default: '8.x'
+        default: '11.x'
       nuget-version:
         description: 'Version of NuGet CLI to use (e.g., 6.x)'
         required: false

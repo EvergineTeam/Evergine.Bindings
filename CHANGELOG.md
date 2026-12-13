@@ -4,6 +4,12 @@ All notable changes to the bindings toolbox. Versions follow [Semantic Versionin
 
 Consumers pin the moving major tag (`@v1`). Immutable patch tags (`@v1.0.0`) exist for pinning down a specific release.
 
+## [1.36.0] - 2026-12-13
+
+### Changed
+
+- **The reusable workflows default to the .NET 11 SDK.** `binding-common-ci`, `binding-simple-cd`, `binding-tracked-cd` and `binding-xml-cd` defaulted to `8.x`, `binding-api-gate` to `10.x`, and the Binding Updater agent set up `10.x`. The fleet is moving to `net11.0`, and an SDK builds every framework up to its own, so a binding still on `net10.0` builds unchanged with the new default.
+
 ## [1.35.3] - 2026-12-13
 
 ### Fixed
