@@ -23,11 +23,30 @@ upstream:
 ## How it is fetched
 
 1. Resolve the submodule's currently recorded SHA from the index (`git ls-tree HEAD <path>`), without checking it out.
-2. Resolve the upstream default branch's head SHA, or the latest release tag when `version-from: git-release`.
+2. Resolve the upstream default branch's head SHA.
 3. Equal → `noop`, no model invoked.
 4. Different → check out the submodule at the new SHA and continue to generation.
 
 Reading the recorded SHA from the index means the comparison costs one API call and no clone. Only when there is genuinely something to do does the workflow pay for `--recurse-submodules`.
+
+## Following releases instead of the branch
+
+Add a `release` block and the adapter follows tagged releases, with the same `track` values every other adapter takes:
+
+```yaml
+upstream:
+  kind: git-submodule
+  version-from: git-release
+  release:
+    repo: KhronosGroup/KTX-Software
+    track: stable
+    current: v4.4.2
+  bump: together
+```
+
+Two things change. The target of a bump is the commit the tracked tag names, not the head of the default branch. And the release decides whether anything moved: the adapter compares the resolved tag with `release.current`, not the recorded SHA with the tag's commit. So a pointer may sit on a patched commit of the release it records — KTX.NET carries one commit on top of v4.4.2 until a release ships it — without every run reading that as upstream having moved. When the tag does move, the pointer goes to the tag's own commit and `release.current` is rewritten in the same run.
+
+Without a `release` block nothing changes: ImGui.Net keeps following four default branches.
 
 ## What makes this adapter different
 
