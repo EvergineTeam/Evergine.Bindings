@@ -403,8 +403,12 @@ def fetch_release_assets(assets, repo, tag):
     return files
 
 
-def submodule_state(source):
-    """Compare the recorded submodule SHA with the upstream head.
+def submodule_state(source, tag=None):
+    """Compare the recorded submodule SHA with the revision upstream is at.
+
+    That revision is the head of the default branch, or the commit `tag` names when the
+    manifest tracks releases. `refs/tags/` so an annotated tag answers with the commit it
+    names and not with the tag object.
 
     Reads only. Whether the pointer then moves is decided by `upstream.bump`, which
     defaults to reporting, because for some bindings a bump means rebuilding native
@@ -418,10 +422,10 @@ def submodule_state(source):
     ).stdout.split()
     local_sha = recorded[2] if len(recorded) >= 3 else None
 
-    info = json.loads(http_get(f"https://api.github.com/repos/{repo}"))
-    head = json.loads(
-        http_get(f"https://api.github.com/repos/{repo}/commits/{info['default_branch']}")
-    )["sha"]
+    ref = f"refs/tags/{tag}" if tag else json.loads(
+        http_get(f"https://api.github.com/repos/{repo}")
+    )["default_branch"]
+    head = json.loads(http_get(f"https://api.github.com/repos/{repo}/commits/{ref}"))["sha"]
     return local_sha, head
 
 
@@ -528,18 +532,27 @@ def main():
         # refreshed definitions and regenerated bindings on main with the native
         # libraries left at the old revision: 24 declared symbols exported by nothing.
         # Exactly the mismatch this adapter exists to prevent.
+        #
+        # A manifest that does have one follows the release instead of the branch, and then
+        # the release decides whether anything moved, not the SHA. The pointer may sit on a
+        # patched commit of the release it records -- KTX.NET carries one until the patch
+        # ships in a release -- and that is not upstream moving. A pointer that stays is
+        # also the revision the native build has to compile, so that is the one reported.
         if kind == "git-submodule":
             heads = {}
             for source in upstream["sources"]:
-                local_sha, head = submodule_state(source)
-                same = local_sha == head
-                ref_moved = ref_moved or not same
-                heads[source["path"]] = head
+                local_sha, head = submodule_state(source, resolved_ref)
+                if resolved_ref:
+                    same = not ref_moved
+                else:
+                    same = local_sha == head
+                    ref_moved = ref_moved or not same
+                heads[source["path"]] = local_sha if same else head
                 lines.append(
                     f"- `{source['path']}` ({source['repo']}): "
                     f"{'up to date' if same else '**behind upstream**'}  \n"
                     f"  recorded `{(local_sha or 'unknown')[:12]}` / "
-                    f"upstream `{head[:12]}`\n"
+                    f"{f'`{resolved_ref}`' if resolved_ref else 'upstream'} `{head[:12]}`\n"
                 )
             resolved_ref = resolved_ref or ("moved" if ref_moved else "")
             # Handed to whoever builds the native libraries, so they compile the same
@@ -611,16 +624,20 @@ def main():
         # Every head is resolved before anything moves. Under `together` the set has to
         # land as one revision: these submodules compile into a single binary and share
         # C++ headers, so a half-applied bump is a combination upstream never built.
+        #
+        # With a release block the target is the commit the tracked tag names, and the
+        # release decides whether anything moves, as in resolve-only above.
         states = []
         for source in upstream["sources"]:
-            local_sha, head = submodule_state(source)
-            same = local_sha == head
+            local_sha, head = submodule_state(source, resolved_ref)
+            same = not ref_moved if resolved_ref else local_sha == head
             changed = changed or not same
             states.append((source, local_sha, head, same))
             state = "up to date" if same else "**behind upstream**"
             lines.append(
                 f"- `{source['path']}` ({source['repo']}): {state}  \n"
-                f"  recorded `{(local_sha or 'unknown')[:12]}` / upstream `{head[:12]}`\n"
+                f"  recorded `{(local_sha or 'unknown')[:12]}` / "
+                f"{f'`{resolved_ref}`' if resolved_ref else 'upstream'} `{head[:12]}`\n"
             )
 
         if bump == "report-only":
@@ -644,7 +661,9 @@ def main():
                     + "".join(f"- `{p}`\n" for p in exported)
                 )
         else:
-            lines.append("\nAll submodules already at upstream head.\n")
+            lines.append(
+                f"\nAll submodules already {f'on `{resolved_ref}`' if resolved_ref else 'at upstream head'}.\n"
+            )
     else:
         fetcher = {"http-file": fetch_http_file, "git-tree": fetch_git_tree}.get(kind)
         if fetcher is None:
@@ -735,8 +754,10 @@ def main():
     # Record the release only once the fetch has succeeded, so a manifest never
     # claims a version whose sources failed to land. A vendored upstream satisfies that
     # by definition -- the sources were committed before this step ran -- so the version
-    # read out of them is recorded even though nothing was fetched.
-    if ref_moved and resolved_ref and (changed or kind == "vendored"):
+    # read out of them is recorded even though nothing was fetched. A submodule that was
+    # only reported on has not landed anything either: its pointer is where it was.
+    reported_only = kind == "git-submodule" and bump == "report-only"
+    if ref_moved and resolved_ref and (changed or kind == "vendored") and not reported_only:
         record_release(resolved_ref)
         lines.append(f"\nManifest updated: `release.current` is now `{resolved_ref}`.\n")
 

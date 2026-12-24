@@ -4,6 +4,20 @@ All notable changes to the bindings toolbox. Versions follow [Semantic Versionin
 
 Consumers pin the moving major tag (`@v1`). Immutable patch tags (`@v1.0.0`) exist for pinning down a specific release.
 
+## [1.37.0] - 2026-12-24
+
+### Added
+
+- **`kind: git-submodule` follows tagged releases when the manifest has a `release` block.** The adapter only knew the head of the default branch, so a submodule binding could not say "stable releases only": `bump: together` would have moved KTX.NET to whatever KTX-Software's `main` held on the first of the month. With a `release` block the target of a bump is the commit the tracked tag names, resolved through `commits/refs/tags/<tag>` so an annotated tag gives the commit and not the tag object.
+
+  The release also decides whether anything moved. The adapter compares the resolved tag with `release.current`, not the recorded SHA with the tag's commit, because the two can legitimately differ: KTX.NET's pointer sits on v4.4.2 plus one commit that exports five functions, merged upstream after that release. Comparing SHAs would read that as a new release on every run and replace the patched commit with the plain tag. When nothing moves, `submodule_heads` reports the recorded SHA, so a forced native rebuild compiles the revision that is committed.
+
+  A manifest with no `release` block behaves as before: ImGui.Net's resolve output is byte-identical with the previous version.
+
+### Fixed
+
+- **A submodule that was only reported on no longer has `release.current` rewritten.** The manifest was updated whenever the release had moved and the adapter reported a change, including under `bump: report-only`, where the pointer stays where it was. No manifest combined the two until now; the Binding Updater forces `report-only`, so in KTX.NET it would have left a manifest claiming a release the submodule was not on.
+
 ## [1.36.0] - 2026-12-13
 
 ### Changed

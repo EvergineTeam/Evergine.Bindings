@@ -127,7 +127,7 @@
         "bump": {
           "enum": ["report-only", "together"],
           "default": "report-only",
-          "description": "For kind: git-submodule. report-only (default): compare the recorded pointer against upstream and stop, because moving it means rebuilding native binaries. together: move every submodule to its upstream head as one set, so a binding whose submodules compile into a single library never lands a combination upstream never built."
+          "description": "For kind: git-submodule. report-only (default): compare the recorded pointer against upstream and stop, because moving it means rebuilding native binaries. together: move every submodule to its upstream head as one set, so a binding whose submodules compile into a single library never lands a combination upstream never built. With a `release` block the target is the commit the tracked tag names, and nothing moves until that tag differs from `release.current`."
         },
         "release": {
           "type": "object",
