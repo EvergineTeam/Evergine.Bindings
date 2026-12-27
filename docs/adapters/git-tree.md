@@ -2,7 +2,7 @@
 
 The upstream specification is one or more files living inside another repository, copied into this one rather than referenced as a submodule. Read them from a pinned ref, compare, and regenerate when they differ.
 
-Used by the C-header bindings: **WebGPU.NET**, **RenderDoc.NET**, **Meshoptimizer.NET**, **xatlas.NET**, **Cesium.NET**, **JoltPhysics.NET**, **Evergine.Bindings.Metal**.
+Used by the C-header bindings: **WebGPU.NET**, **RenderDoc.NET**, **Meshoptimizer.NET**, **xatlas.NET**, **Cesium.NET**, **JoltPhysics.NET**, **Metal.NET**.
 
 The first six share an identical generator skeleton — `CsCodeGenerator.cs`, `Headers/`, `Helpers.cs`, `Program.cs` — so one adapter and one agent prompt cover all of them without branching.
 
