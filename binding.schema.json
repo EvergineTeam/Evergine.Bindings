@@ -143,6 +143,10 @@
               "type": "string",
               "description": "Tag currently vendored. Rewritten by binding-fetch-upstream when it brings in a newer release, so this is the single place the version lives."
             },
+            "tag-pattern": {
+              "type": "string",
+              "description": "For track: tags, when upstream's tags are not plain versions. A regular expression that has to match the whole tag, with a group around each number or dotted version to order by, the most significant first. Tags that do not match are skipped. metal-cpp needs it: release/metal-cpp_macOS(\\d+(?:\\.\\d+)*)_iOS(\\d+(?:\\.\\d+)*)."
+            },
             "repo": {
               "type": "string",
               "description": "owner/name to read releases from. Defaults to the repo of the first source that declares one."

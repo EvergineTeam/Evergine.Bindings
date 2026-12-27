@@ -4,6 +4,13 @@ All notable changes to the bindings toolbox. Versions follow [Semantic Versionin
 
 Consumers pin the moving major tag (`@v1`). Immutable patch tags (`@v1.0.0`) exist for pinning down a specific release.
 
+## [1.38.0] - 2026-12-27
+
+### Added
+
+- **`release.tag-pattern`, for upstreams whose tags are not plain versions.** `track: tags` only read tags like `v1.2.3`. Apple publishes metal-cpp with one tag per version and no GitHub Release, and names each tag after two systems (`release/metal-cpp_macOS27.0.1_iOS27.0.1`), so its binding could only be `pinned` and nothing would have said that a new version was out. The pattern says which tags count and what to order them by. A manifest without it resolves as before.
+- **Evergine.Bindings.Metal joins the fleet**, in the README and in the dashboard.
+
 ## [1.37.0] - 2026-12-24
 
 ### Added

@@ -67,15 +67,19 @@ def fail(message):
 VERSION_TAG = re.compile(r"^v?(\d+)\.(\d+)(?:\.(\d+))?$")
 
 
-def parse_version_tag(name):
-    """Return a comparable tuple for a version tag, or None if the name is not one."""
-    match = VERSION_TAG.match(name)
+def parse_version_tag(name, pattern=VERSION_TAG):
+    """Return a comparable tuple for a version tag, or None if the name is not one.
+
+    Each captured group is a number or a dotted version. A dotted one compares part by part,
+    so 27 comes before 27.0.1 and 9.4 before 10.
+    """
+    match = pattern.fullmatch(name)
     if not match:
         return None
-    return tuple(int(part or 0) for part in match.groups())
+    return tuple(tuple(int(n) for n in (part or "0").split(".")) for part in match.groups())
 
 
-def newest_version_tag(repo):
+def newest_version_tag(repo, pattern=VERSION_TAG):
     """The highest version tag in `repo`, for upstreams that tag without cutting releases.
 
     Sorted by parsed version rather than by the order the API hands back. GitHub documents
@@ -102,12 +106,12 @@ def newest_version_tag(repo):
             "resolved from the first pages only"
         )
 
-    versions = [(parse_version_tag(n), n) for n in names]
+    versions = [(parse_version_tag(n, pattern), n) for n in names]
     versions = [(v, n) for v, n in versions if v is not None]
     if not versions:
         fail(
-            f"{repo} has {len(names)} tag(s) and none of them is a plain version like "
-            "v1.2.3; 'tags' cannot be resolved"
+            f"{repo} has {len(names)} tag(s) and none of them matches "
+            f"{pattern.pattern}; 'tags' cannot be resolved"
         )
     return max(versions)[1]
 
@@ -220,7 +224,14 @@ def resolve_release(upstream):
         # tags, zero releases, so `releases/latest` answers 404 and `stable` cannot be used
         # here at all. The version ordering we do ourselves is the cost of that -- with
         # `stable` the upstream author decides what counts as newest, and here we decide.
-        resolved = newest_version_tag(repo)
+        #
+        # `tag-pattern` is for tags that are not a plain version. Apple names metal-cpp's after
+        # two systems: release/metal-cpp_macOS27.0.1_iOS27.0.1. With no group to order by,
+        # the newest would be the last name in alphabetical order, so that is refused.
+        pattern = re.compile(rel["tag-pattern"]) if "tag-pattern" in rel else VERSION_TAG
+        if not pattern.groups:
+            fail("release.tag-pattern needs a group around the version, to order the tags by it")
+        resolved = newest_version_tag(repo, pattern)
     else:
         fail(f"unknown release.track '{track}' (expected stable, latest, tags or pinned)")
 
