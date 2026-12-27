@@ -187,12 +187,12 @@ The following bindings are currently available in this repository:
 [![CD](https://github.com/EvergineTeam/Thorvg.NET/actions/workflows/CD.yml/badge.svg)](https://github.com/EvergineTeam/Thorvg.NET/actions/workflows/CD.yml)
 [![Nuget](https://img.shields.io/nuget/v/Evergine.Bindings.ThorVG?logo=nuget)](https://www.nuget.org/packages/Evergine.Bindings.ThorVG)
 
-### [Evergine.Bindings.Metal](https://github.com/EvergineTeam/Evergine.Bindings.Metal)
+### [Metal.NET](https://github.com/EvergineTeam/Metal.NET)
 * Low-level bindings for Metal, Metal 4 and MetalFX in C#, without native libraries
 * Auto-generated from [metal-cpp](https://github.com/apple/metal-cpp), Apple's C++ interface to Metal
 
-[![CI](https://github.com/EvergineTeam/Evergine.Bindings.Metal/actions/workflows/CI.yml/badge.svg)](https://github.com/EvergineTeam/Evergine.Bindings.Metal/actions/workflows/CI.yml)
-[![CD](https://github.com/EvergineTeam/Evergine.Bindings.Metal/actions/workflows/CD.yml/badge.svg)](https://github.com/EvergineTeam/Evergine.Bindings.Metal/actions/workflows/CD.yml)
+[![CI](https://github.com/EvergineTeam/Metal.NET/actions/workflows/CI.yml/badge.svg)](https://github.com/EvergineTeam/Metal.NET/actions/workflows/CI.yml)
+[![CD](https://github.com/EvergineTeam/Metal.NET/actions/workflows/CD.yml/badge.svg)](https://github.com/EvergineTeam/Metal.NET/actions/workflows/CD.yml)
 [![Nuget](https://img.shields.io/nuget/v/Evergine.Bindings.Metal?logo=nuget)](https://www.nuget.org/packages/Evergine.Bindings.Metal)
 
 This README serves as a centralized hub for all the bindings available in this repository. You can find more information about each binding by clicking on the links above.
