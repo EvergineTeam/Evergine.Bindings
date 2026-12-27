@@ -2,9 +2,9 @@
 
 The upstream specification is one or more files living inside another repository, copied into this one rather than referenced as a submodule. Read them from a pinned ref, compare, and regenerate when they differ.
 
-Used by the C-header bindings: **WebGPU.NET**, **RenderDoc.NET**, **Meshoptimizer.NET**, **xatlas.NET**, **Cesium.NET**, **JoltPhysics.NET**.
+Used by the C-header bindings: **WebGPU.NET**, **RenderDoc.NET**, **Meshoptimizer.NET**, **xatlas.NET**, **Cesium.NET**, **JoltPhysics.NET**, **Evergine.Bindings.Metal**.
 
-These six share an identical generator skeleton — `CsCodeGenerator.cs`, `Headers/`, `Helpers.cs`, `Program.cs` — so one adapter and one agent prompt cover all of them without branching.
+The first six share an identical generator skeleton — `CsCodeGenerator.cs`, `Headers/`, `Helpers.cs`, `Program.cs` — so one adapter and one agent prompt cover all of them without branching.
 
 ## Manifest shape
 
@@ -40,6 +40,19 @@ So `ref` names a **release tag**, and moving it is a deliberate act:
 - The agent may propose a bump to a newer tag, but it opens it as a separate, clearly-labelled pull request.
 - The bump and the regeneration land together, never apart.
 - If the native library is distributed as a NuGet or a binary artifact, the tag must match the version of that artifact. Verify it before proposing the bump.
+
+## When upstream only tags
+
+`release.track: tags` follows the highest plain version tag of a repository that never cuts a GitHub Release. When its tags are not plain versions, `tag-pattern` says which ones count and what to order them by:
+
+```yaml
+  release:
+    track: tags
+    tag-pattern: 'release/metal-cpp_macOS(\d+(?:\.\d+)*)_iOS(\d+(?:\.\d+)*)'
+    current: release/metal-cpp_macOS27.0.1_iOS27.0.1
+```
+
+The pattern has to match the whole tag. Each group is a number or a dotted version, compared part by part, so `27` comes before `27.0.1`.
 
 ## Caveats
 

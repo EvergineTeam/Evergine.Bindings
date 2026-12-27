@@ -48,7 +48,7 @@ generator:
 | Adapter | Used by | How the specification arrives |
 |---|---|---|
 | [`http-file`](docs/adapters/http-file.md) | Vulkan, OpenXR, OpenGL | A registry file at a stable URL |
-| [`git-tree`](docs/adapters/git-tree.md) | WebGPU, RenderDoc, MeshOptimizer, xatlas, Cesium, JoltPhysics | Headers copied from an upstream repository at a pinned tag |
+| [`git-tree`](docs/adapters/git-tree.md) | WebGPU, RenderDoc, MeshOptimizer, xatlas, Cesium, JoltPhysics, Metal | Headers copied from an upstream repository at a pinned tag |
 | [`git-submodule`](docs/adapters/git-submodule.md) | KTX, ImGui | A git submodule pointer |
 
 `language` and `format` are deliberately separate. The upstream project may be written in any language while still exposing a C API: JoltPhysics and cesium-native are both C++ (`language: cpp`) surfaced through a C wrapper (`format: c-header`). The binding output is always C#.
@@ -186,5 +186,13 @@ The following bindings are currently available in this repository:
 [![CI](https://github.com/EvergineTeam/Thorvg.NET/actions/workflows/CI.yml/badge.svg)](https://github.com/EvergineTeam/Thorvg.NET/actions/workflows/CI.yml)
 [![CD](https://github.com/EvergineTeam/Thorvg.NET/actions/workflows/CD.yml/badge.svg)](https://github.com/EvergineTeam/Thorvg.NET/actions/workflows/CD.yml)
 [![Nuget](https://img.shields.io/nuget/v/Evergine.Bindings.ThorVG?logo=nuget)](https://www.nuget.org/packages/Evergine.Bindings.ThorVG)
+
+### [Evergine.Bindings.Metal](https://github.com/EvergineTeam/Evergine.Bindings.Metal)
+* Low-level bindings for Metal, Metal 4 and MetalFX in C#, without native libraries
+* Auto-generated from [metal-cpp](https://github.com/apple/metal-cpp), Apple's C++ interface to Metal
+
+[![CI](https://github.com/EvergineTeam/Evergine.Bindings.Metal/actions/workflows/CI.yml/badge.svg)](https://github.com/EvergineTeam/Evergine.Bindings.Metal/actions/workflows/CI.yml)
+[![CD](https://github.com/EvergineTeam/Evergine.Bindings.Metal/actions/workflows/CD.yml/badge.svg)](https://github.com/EvergineTeam/Evergine.Bindings.Metal/actions/workflows/CD.yml)
+[![Nuget](https://img.shields.io/nuget/v/Evergine.Bindings.Metal?logo=nuget)](https://www.nuget.org/packages/Evergine.Bindings.Metal)
 
 This README serves as a centralized hub for all the bindings available in this repository. You can find more information about each binding by clicking on the links above.
