@@ -48,7 +48,7 @@ generator:
 | Adapter | Used by | How the specification arrives |
 |---|---|---|
 | [`http-file`](docs/adapters/http-file.md) | Vulkan, OpenXR, OpenGL | A registry file at a stable URL |
-| [`git-tree`](docs/adapters/git-tree.md) | WebGPU, RenderDoc, MeshOptimizer, xatlas, Cesium, JoltPhysics, Metal | Headers copied from an upstream repository at a pinned tag |
+| [`git-tree`](docs/adapters/git-tree.md) | WebGPU, RenderDoc, MeshOptimizer, xatlas, Cesium, JoltPhysics, Metal, SDL | Headers copied from an upstream repository at a pinned tag |
 | [`git-submodule`](docs/adapters/git-submodule.md) | KTX, ImGui | A git submodule pointer |
 
 `language` and `format` are deliberately separate. The upstream project may be written in any language while still exposing a C API: JoltPhysics and cesium-native are both C++ (`language: cpp`) surfaced through a C wrapper (`format: c-header`). The binding output is always C#.
@@ -194,5 +194,13 @@ The following bindings are currently available in this repository:
 [![CI](https://github.com/EvergineTeam/Metal.NET/actions/workflows/CI.yml/badge.svg)](https://github.com/EvergineTeam/Metal.NET/actions/workflows/CI.yml)
 [![CD](https://github.com/EvergineTeam/Metal.NET/actions/workflows/CD.yml/badge.svg)](https://github.com/EvergineTeam/Metal.NET/actions/workflows/CD.yml)
 [![Nuget](https://img.shields.io/nuget/v/Evergine.Bindings.Metal?logo=nuget)](https://www.nuget.org/packages/Evergine.Bindings.Metal)
+
+### [SDL.NET](https://github.com/EvergineTeam/SDL.NET)
+* Low-level bindings for [SDL 3](https://github.com/libsdl-org/SDL) in C#
+* Auto-generated from the SDL public headers using CppAst
+
+[![CI](https://github.com/EvergineTeam/SDL.NET/actions/workflows/CI.yml/badge.svg)](https://github.com/EvergineTeam/SDL.NET/actions/workflows/CI.yml)
+[![CD](https://github.com/EvergineTeam/SDL.NET/actions/workflows/CD.yml/badge.svg)](https://github.com/EvergineTeam/SDL.NET/actions/workflows/CD.yml)
+[![Nuget](https://img.shields.io/nuget/v/Evergine.Bindings.SDL3?logo=nuget)](https://www.nuget.org/packages/Evergine.Bindings.SDL3)
 
 This README serves as a centralized hub for all the bindings available in this repository. You can find more information about each binding by clicking on the links above.
